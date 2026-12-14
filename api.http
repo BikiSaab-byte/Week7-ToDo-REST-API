@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5000/api/tasks
+@id = PASTE_TASK_ID_HERE
+
+### 1. CREATE task (expect 201)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Submit CSE 230 assignment",
+  "description": "Upload report to Turnitin",
+  "dueDate": "2026-12-13"
+}
+
+### 2. CREATE without title (expect 400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "description": "This has no title"
+}
+
+### 3. READ ALL (expect 200)
+GET {{baseUrl}}
+
+### 4. READ ALL, completed only (expect 200)
+GET {{baseUrl}}?completed=true
+
+### 5. READ ONE (expect 200)
+GET {{baseUrl}}/{{id}}
+
+### 6. READ ONE, valid ID but not in database (expect 404)
+GET {{baseUrl}}/64b7f0f0f0f0f0f0f0f0f0f0
+
+### 7. READ ONE, bad ID format (expect 400)
+GET {{baseUrl}}/invalid123
+
+### 8. PATCH partial update (expect 200)
+PATCH {{baseUrl}}/{{id}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 9. PUT full update (expect 200)
+PUT {{baseUrl}}/{{id}}
+Content-Type: application/json
+
+{
+  "title": "Submit CSE 230 report (final)",
+  "description": "Done and uploaded",
+  "isCompleted": true,
+  "dueDate": "2026-12-13"
+}
+
+### 10. DELETE (expect 200)
+DELETE {{baseUrl}}/{{id}}
+
+### 11. Global error handler demo (expect 500, clean message)
+GET http://localhost:5000/api/test-error
